@@ -5,15 +5,15 @@ pre-commit:
   parallel: true
   jobs:
     - name: ESLint
-      glob: "*.{js,ts,jsx,tsx}"
+      glob: '*.{js,ts,jsx,tsx}'
       run: pnpm eslint {staged_files}
 
     - name: TypeScript Check
-      glob: "*.{ts,tsx}"
+      glob: '*.{ts,tsx}'
       run: pnpm tsc --noEmit
 
     - name: Format Check
-      glob: "*.{js,ts,jsx,tsx,json,css,md}"
+      glob: '*.{js,ts,jsx,tsx,json,css,md}'
       run: pnpm prettier --check {staged_files}
 
 pre-push:
