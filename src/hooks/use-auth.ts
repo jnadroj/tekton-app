@@ -1,9 +1,7 @@
 import { useCallback } from 'react';
 import { useQueryClient, useQuery } from '@tanstack/react-query';
-import type { User } from '@/types/auth';
-
-const TOKEN_KEY = 'tenpo_auth_token';
-const USER_KEY = 'tenpo_user';
+import { AuthService } from '@/services';
+import type { User } from '@/services';
 
 export function useAuth() {
   const queryClient = useQueryClient();
@@ -11,18 +9,10 @@ export function useAuth() {
   const { data: authData, isLoading } = useQuery({
     queryKey: ['auth'],
     queryFn: () => {
-      const token = localStorage.getItem(TOKEN_KEY);
-      const userStr = localStorage.getItem(USER_KEY);
+      const { token, user } = AuthService.getAuthData();
 
-      if (token && userStr) {
-        try {
-          const user = JSON.parse(userStr) as User;
-          return { user, token, isAuthenticated: true };
-        } catch {
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
-          return { user: null, token: null, isAuthenticated: false };
-        }
+      if (token && user) {
+        return { user: user as User, token, isAuthenticated: true };
       }
 
       return { user: null, token: null, isAuthenticated: false };
@@ -31,10 +21,7 @@ export function useAuth() {
   });
 
   const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-    document.cookie =
-      'tenpo_auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+    AuthService.clearAuthData();
     queryClient.clear();
   }, [queryClient]);
 
