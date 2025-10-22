@@ -24,7 +24,21 @@ export class ApiItemsService {
       const { limit = 2000, search } = params;
 
       const response = await apiClient.get(this.ENDPOINTS.POSTS);
-      let posts = response.data.slice(0, limit);
+      let posts = response.data;
+
+      // Generar más datos simulados para llegar a 2000 elementos
+      const additionalPosts = [];
+      for (let i = 101; i <= limit; i++) {
+        const basePost = posts[i % posts.length];
+        additionalPosts.push({
+          ...basePost,
+          id: i,
+          title: `${basePost.title} (${i})`,
+          body: `${basePost.body} - Elemento adicional ${i}`,
+        });
+      }
+
+      posts = [...posts, ...additionalPosts].slice(0, limit);
 
       if (search) {
         posts = posts.filter(

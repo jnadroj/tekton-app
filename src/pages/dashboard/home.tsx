@@ -2,13 +2,27 @@ import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { ProtectedRoute } from '@/components/protected-route';
 import { HomeHeader } from '@/pages/dashboard/components/home-header';
+import { Pagination } from '@/components/pagination';
 import { useAuth } from '@/hooks/use-auth';
 import { useApiItems } from '@/hooks/use-api-items';
+import { usePagination } from '@/hooks/use-pagination';
+import type { ApiItem } from '@/services';
 
 export default function HomePage() {
   const { logout } = useAuth();
   const router = useRouter();
   const { data: items = [], isLoading, error } = useApiItems();
+
+  const {
+    currentPage,
+    totalPages,
+    paginatedItems,
+    goToPage,
+    nextPage,
+    prevPage,
+    canGoNext,
+    canGoPrev,
+  } = usePagination<ApiItem>({ items, itemsPerPage: 20 });
 
   const handleLogout = () => {
     logout();
@@ -28,6 +42,10 @@ export default function HomePage() {
             <p className="text-gray-600">
               Mostrando {items.length} elementos de la API pública
             </p>
+            <p className="text-sm text-gray-500">
+              Página {currentPage} de {totalPages} ({paginatedItems.length}{' '}
+              elementos por página)
+            </p>
           </div>
 
           {isLoading ? (
@@ -44,7 +62,7 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {items.slice(0, 20).map((item) => (
+              {paginatedItems.map((item) => (
                 <div
                   key={item.id}
                   className="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition-shadow"
@@ -55,7 +73,9 @@ export default function HomePage() {
                         src={item.thumbnailUrl}
                         alt={item.title}
                         fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                         className="object-cover"
+                        loading="lazy"
                       />
                     )}
                   </div>
@@ -71,13 +91,15 @@ export default function HomePage() {
             </div>
           )}
 
-          {!isLoading && !error && items.length > 20 && (
-            <div className="mt-8 text-center">
-              <p className="text-gray-600">
-                Mostrando los primeros 20 de {items.length} elementos
-              </p>
-            </div>
-          )}
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={goToPage}
+            onNext={nextPage}
+            onPrev={prevPage}
+            canGoNext={canGoNext}
+            canGoPrev={canGoPrev}
+          />
         </main>
       </div>
     </ProtectedRoute>
