@@ -9,6 +9,12 @@ export function useAuth() {
   const { data: authData, isLoading } = useQuery({
     queryKey: ['auth'],
     queryFn: () => {
+      const isConsistent = AuthService.validateAuthConsistency();
+
+      if (!isConsistent) {
+        return { user: null, token: null, isAuthenticated: false };
+      }
+
       const { token, user } = AuthService.getAuthData();
 
       if (token && user) {
