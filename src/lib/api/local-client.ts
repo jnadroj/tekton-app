@@ -27,9 +27,13 @@ localApiClient.interceptors.response.use(
   },
   (error) => {
     if (error.response?.status === 401) {
-      localStorage.removeItem('tenpo_auth_token');
-      localStorage.removeItem('tenpo_user');
-      window.location.href = '/auth/login';
+      const isLoginEndpoint = error.config?.url?.includes('/api/auth/login');
+
+      if (!isLoginEndpoint) {
+        localStorage.removeItem('tenpo_auth_token');
+        localStorage.removeItem('tenpo_user');
+        window.location.href = '/auth/login';
+      }
     }
     return Promise.reject(error);
   }

@@ -11,14 +11,15 @@ export default function handler(
 
   const { email, password }: LoginCredentials = req.body;
 
+  const DEMO_EMAIL = process.env.NEXT_PUBLIC_DEMO_EMAIL || 'demo@tenpo.com';
+  const DEMO_PASSWORD = process.env.NEXT_PUBLIC_DEMO_PASSWORD || 'demo123';
+
   if (!email || !password) {
     return res.status(400).json({ error: 'Email and password are required' });
   }
 
-  if (password.length < 6) {
-    return res
-      .status(400)
-      .json({ error: 'Password must be at least 6 characters' });
+  if (email !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
+    return res.status(401).json({ error: 'Invalid credentials' });
   }
 
   const response: LoginResponse = {

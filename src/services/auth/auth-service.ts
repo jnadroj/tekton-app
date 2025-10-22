@@ -15,6 +15,13 @@ export class AuthService {
 
       return response.data;
     } catch (error: unknown) {
+      if (error && typeof error === 'object' && 'response' in error) {
+        const axiosError = error as { response: { data: { error?: string } } };
+        const errorMessage =
+          axiosError.response?.data?.error || 'Error al iniciar sesión';
+        throw new Error(errorMessage);
+      }
+
       const errorMessage =
         error instanceof Error ? error.message : 'Error al iniciar sesión';
       throw new Error(errorMessage);

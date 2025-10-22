@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,7 @@ interface LoginFormProps {
 
 export function LoginForm({ onLoginSuccess }: LoginFormProps) {
   const loginMutation = useLogin();
+  const [authError, setAuthError] = useState<string>('');
 
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
@@ -37,10 +39,13 @@ export function LoginForm({ onLoginSuccess }: LoginFormProps) {
 
   const onSubmit = async (data: LoginFormData) => {
     try {
+      setAuthError('');
       await loginMutation.mutateAsync(data);
       onLoginSuccess?.();
-    } catch (error) {
-      console.error('Error en login:', error);
+    } catch (error: unknown) {
+      const errorMessage =
+        error instanceof Error ? error.message : 'Error al iniciar sesión';
+      setAuthError(errorMessage);
     }
   };
 
@@ -92,6 +97,12 @@ export function LoginForm({ onLoginSuccess }: LoginFormProps) {
                 ? 'Iniciando sesión...'
                 : 'Iniciar Sesión'}
             </Button>
+
+            {authError && (
+              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-md">
+                <p className="text-sm text-red-600">{authError}</p>
+              </div>
+            )}
           </form>
         </Form>
       </CardContent>

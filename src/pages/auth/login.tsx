@@ -21,7 +21,12 @@ export default function LoginPage() {
         <LoginForm onLoginSuccess={handleLoginSuccess} />
 
         <div className="mt-6 text-center text-sm text-gray-600">
-          <p>Usa cualquier email y contraseña para hacer login</p>
+          <p>Credenciales de prueba:</p>
+          <p className="font-mono text-xs mt-1">
+            Email: demo@tenpo.com
+            <br />
+            Contraseña: demo123
+          </p>
         </div>
       </div>
     </div>
