@@ -81,6 +81,24 @@ Una aplicación React con TypeScript que implementa un sistema de autenticación
 - **Optimización de imágenes**: Atributos `sizes` para responsive
 - **Memoria optimizada**: Reducción significativa del uso de memoria
 - **DOM eficiente**: 98% menos elementos en el DOM
+- **LCP optimizado**: Preload de imágenes críticas con `priority={true}`
+- **Layout Shift reducido**: Placeholder blur para evitar saltos visuales
+- **Fetch Priority**: Prioridad alta para imágenes above-the-fold
+
+### Optimizaciones Lighthouse
+
+- **LCP (Largest Contentful Paint)**:
+  - Preload de imágenes críticas con `<link rel="preload">`
+  - `priority={true}` para las primeras 4 imágenes
+  - `fetchPriority="high"` para imágenes above-the-fold
+- **Layout Shift (CLS)**:
+  - Placeholder blur para evitar saltos visuales
+  - Contenedores con dimensiones fijas (`aspect-square`)
+  - Loading states consistentes
+- **Image Optimization**:
+  - `loading="eager"` para imágenes críticas
+  - `loading="lazy"` para imágenes below-the-fold
+  - Atributos `sizes` optimizados para responsive
 
 ## 🛠️ Tecnologías
 

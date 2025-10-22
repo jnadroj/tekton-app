@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ProtectedRoute } from '@/components/protected-route';
 import { HomeHeader } from '@/pages/dashboard/components/home-header';
 import { Pagination } from '@/components/pagination';
+import { LCPPreload } from '@/components/lcp-preload';
 import { useAuth } from '@/hooks/use-auth';
 import { useApiItems } from '@/hooks/use-api-items';
 import { usePagination } from '@/hooks/use-pagination';
@@ -31,6 +32,7 @@ export default function HomePage() {
 
   return (
     <ProtectedRoute>
+      <LCPPreload currentPage={currentPage} />
       <div className="min-h-screen bg-gray-50">
         <HomeHeader onLogout={handleLogout} />
 
@@ -62,7 +64,7 @@ export default function HomePage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {paginatedItems.map((item) => (
+              {paginatedItems.map((item, index) => (
                 <div
                   key={item.id}
                   className="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition-shadow"
@@ -75,7 +77,11 @@ export default function HomePage() {
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                         className="object-cover"
-                        loading="lazy"
+                        priority={index < 4}
+                        loading={index < 4 ? 'eager' : 'lazy'}
+                        fetchPriority={index < 4 ? 'high' : 'auto'}
+                        placeholder="blur"
+                        blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k="
                       />
                     )}
                   </div>
