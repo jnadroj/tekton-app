@@ -26,7 +26,6 @@ export class ApiItemsService {
       const response = await apiClient.get(this.ENDPOINTS.POSTS);
       let posts = response.data;
 
-      // Generar más datos simulados para llegar a 2000 elementos
       const additionalPosts = [];
       for (let i = 101; i <= limit; i++) {
         const basePost = posts[i % posts.length];
