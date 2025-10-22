@@ -1,4 +1,4 @@
-import { LoginForm } from '@/pages/auth/components/login-form';
+import { LoginForm } from '@/components/auth/login-form';
 import { useRouter } from 'next/router';
 
 export default function LoginPage() {

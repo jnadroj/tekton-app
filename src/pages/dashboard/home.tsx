@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import Image from 'next/image';
 import { ProtectedRoute } from '@/components/protected-route';
-import { HomeHeader } from '@/pages/dashboard/components/home-header';
+import { HomeHeader } from '@/components/dashboard/home-header';
 import { Pagination } from '@/components/pagination';
 import { LCPPreload } from '@/components/lcp-preload';
 import { useAuth } from '@/hooks/use-auth';
