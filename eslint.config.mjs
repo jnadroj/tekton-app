@@ -9,7 +9,7 @@ const compat = new FlatCompat({
   baseDirectory: import.meta.dirname,
 });
 
-export default [
+const config = [
   js.configs.recommended,
   ...compat.extends('next/core-web-vitals'),
   {
@@ -39,6 +39,8 @@ export default [
     },
   },
   {
-    ignores: ['node_modules/', '.next/', 'out/', 'dist/'],
+    ignores: ['node_modules/', '.next/', 'out/', 'dist/', 'next-env.d.ts'],
   },
 ];
+
+export default config;
